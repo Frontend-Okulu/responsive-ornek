@@ -1,0 +1,139 @@
+body {
+  background-color: lightseagreen;
+}
+
+/* Mobile Start */
+
+.container {
+  /* width: 800px; */
+  /* sabit bir değer */
+
+  max-width: 800px;
+  /* 800px'den sonra container küçülebilir */
+  /* en çok kullandığımız width çeşidi */
+
+  /* min-width: 800px; */
+  /* 800px'e kadar küçülebilirsin */
+}
+
+h2 {
+  font-size: 36px;
+}
+
+/* Mobile First -> BEST */
+/* responsive kodlama da mobile first kavramı çok başarılı çalışır.
+Çok başarılı çalışırdan kasıt şudur: Ufak bir çözünürlükten büyük bir 
+çözünürlüğe geçerken ufak dokunuşlar ile tasarımımızı genişletebiliriz */
+
+/* desktop first olur ise: her bir çözünürlük ufaltırken 
+mutlaka bir şeyleri sürekli sıfırlamamız gerekir. Bu da fazla kod yazmamıza
+neden oluyor */
+
+/* En iyi tavsiye; 
+
+HTML iskeleti -> desktop'a göre
+CSS stillendirme - mobile'e göre
+başlamak en rahatı */
+
+
+.tablet {
+  display: none;
+}
+
+.desktop {
+  display: none;
+}
+
+.kutular {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 10px;
+}
+
+.kutu {
+  color: #FFF;
+  background-color: blue;
+  padding: 10px;
+}
+
+/* Mobile End */
+
+/* @media only screen {
+  eski sistem css ile kullanılıyor aşağıdaki ile aynı fakat
+  sürüm farklı vs ya da güncel tarayıcı olmazsa
+  hata verme ihtimali yüksek
+} */
+
+/* Tablet Start */
+
+@media (width > 760px) {
+  /* width > 760px'den sonra bu özellikleri çalıştır demek
+   
+    eğer ben 760px'i de dahil etmek istersem
+    width >= 760px yapmam gerekir
+  */
+
+  body {
+    background-color: lightcoral;
+  }
+
+  .mobile {
+    display: none;
+  }
+
+  .tablet {
+    display: block;
+  }
+
+  h2 {
+    font-size: 48px;
+  }
+
+  /* .desktop {
+    display: none;
+    mobile tarafında zaten display none olduğu için
+    bu çözünürlüktede görünmüyor ve dolayısıyla tekrardan
+    benim bunu display none yapmama gerek kalmıyor 
+  } */
+
+  .kutular {
+    /* display: grid;
+      mobile tarafında aktif olduğu için tekrar yazmama gerek yok
+    */
+    grid-template-columns: repeat(2, 1fr);
+    /* gap: 10px; */
+  }
+}
+
+/* Tablet End */
+
+/* Desktop Start */
+
+@media (width >= 1024px) {
+  /* modern ve yeni sistem */
+
+/* @media (min-width: 1024px) {  */
+  /* eski klasik sistem.. 1024 ve üzeri ise uygula */
+
+  body {
+    background-color: lightskyblue;
+  }
+
+  .tablet {
+    display: none;
+  }
+
+  .desktop {
+    display: block;
+  }
+
+  h2 {
+    font-size: 60px;
+  }
+
+  .kutular {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet End */
